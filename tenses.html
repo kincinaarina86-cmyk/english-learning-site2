@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Времена английского | English Learning</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для новой вкладки "Изучение времён" */
+        .tense-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .tense-btn {
+            background: #e8dccc;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #2c5e2a;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tense-btn.active-tense {
+            background: #7c9c68;
+            color: white;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .theory-block {
+            background: rgba(255, 250, 240, 0.95);
+            border-radius: 28px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #e2d4c4;
+        }
+        .theory-title {
+            font-size: 1.8rem;
+            color: #2c5e2a;
+            margin-bottom: 15px;
+        }
+        .theory-formula {
+            background: #f0e5d8;
+            padding: 12px;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 15px 0;
+        }
+        .theory-examples {
+            margin: 15px 0;
+        }
+        .theory-examples p {
+            margin: 5px 0;
+        }
+        .exercise-block {
+            background: #fffaf2;
+            border-radius: 28px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e2d4c4;
+        }
+        .exercise-sentence {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            text-align: center;
+        }
+        .exercise-input {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 40px;
+            border: 1px solid #dccbbc;
+            width: 250px;
+            margin: 10px;
+        }
+        .exercise-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="page-tenses">
+    <div class="container">
+        <a href="index.html" class="back-link">← На главную</a>
+        <h1>⏳ Времена английского глагола</h1>
+        
+        <!-- Блок выбора времени для изучения -->
+        <div class="tense-selector">
+            <button class="tense-btn" data-tense="present_simple">Present Simple</button>
+            <button class="tense-btn" data-tense="present_continuous">Present Continuous</button>
+            <button class="tense-btn" data-tense="past_simple">Past Simple</button>
+            <button class="tense-btn" data-tense="past_continuous">Past Continuous</button>
+            <button class="tense-btn" data-tense="future_simple">Future Simple</button>
+            <button class="tense-btn" data-tense="present_perfect">Present Perfect</button>
+        </div>
+
+        <!-- Блок теории -->
+        <div id="theory-block" class="theory-block">
+            <!-- динамическое содержимое -->
+        </div>
+
+        <!-- Блок упражнения -->
+        <div id="exercise-block" class="exercise-block">
+            <!-- динамическое содержимое -->
+        </div>
+
+        <!-- Старая таблица времён (оставлена для справки) -->
+        <div class="tenses-table">
+            <h2>📖 Таблица времён (справка)</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr><th>Время</th><th>Формула</th><th>Пример</th><th>Ключевые слова</th><th>Выучено</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Present Simple</strong></td><td>V / V-s</td><td>I play tennis every day.</td><td>usually, always, every day</td><td><button class="mark-btn" data-topic="tense_present_simple">✔️</button></td></tr>
+                        <tr><td><strong>Present Continuous</strong></td><td>am/is/are + V-ing</td><td>She is playing now.</td><td>now, at the moment, Look!</td><td><button class="mark-btn" data-topic="tense_present_continuous">✔️</button></td></tr>
+                        <tr><td><strong>Past Simple</strong></td><td>V-ed / V₂</td><td>I played yesterday.</td><td>yesterday, last week, ago</td><td><button class="mark-btn" data-topic="tense_past_simple">✔️</button></td></tr>
+                        <tr><td><strong>Past Continuous</strong></td><td>was/were + V-ing</td><td>I was playing at 5 pm.</td><td>at 5 o'clock yesterday</td><td><button class="mark-btn" data-topic="tense_past_continuous">✔️</button></td></tr>
+                        <tr><td><strong>Future Simple</strong></td><td>will + V</td><td>I will play tomorrow.</td><td>tomorrow, next week</td><td><button class="mark-btn" data-topic="tense_future_simple">✔️</button></td></tr>
+                        <tr><td><strong>Present Perfect</strong></td><td>have/has + V₃</td><td>I have played already.</td><td>already, just, ever, never</td><td><button class="mark-btn" data-topic="tense_present_perfect">✔️</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Старая тренировка (выбор времени) -->
+        <div class="training-block">
+            <h2>🧠 Тренировка: выбери правильное время</h2>
+            <div id="training-question">
+                <p id="sentence-display" class="sentence"></p>
+                <select id="tense-select">
+                    <option value="">-- Выберите время --</option>
+                    <option value="present_simple">Present Simple</option>
+                    <option value="present_continuous">Present Continuous</option>
+                    <option value="past_simple">Past Simple</option>
+                    <option value="past_continuous">Past Continuous</option>
+                    <option value="future_simple">Future Simple</option>
+                    <option value="present_perfect">Present Perfect</option>
+                </select>
+                <button id="check-answer" class="btn">Проверить</button>
+            </div>
+            <div id="feedback" class="feedback"></div>
+            <div id="training-stats" class="stats">
+                <span>Правильно: <span id="correct-count">0</span></span> |
+                <span>Всего: <span id="total-count">0</span></span>
+                <button id="next-question" class="btn small" style="margin-left: 15px;">Следующий вопрос</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
